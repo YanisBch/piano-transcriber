@@ -4,17 +4,23 @@ import librosa.display
 import matplotlib.pyplot as plt
 import numpy as np
 
-# 1. Get the file path to an included audio example
-filename = 'data/raw/test.wav'
+filename = 'data/raw/track01.mp3'
 
-# 2. Load the audio as a waveform `y`
-#    Store the sampling rate as `sr`
-y, sr = librosa.load(filename , sr=None)
+y, sr = librosa.load(filename , sr=16000)
 
-transform = librosa.stft(y)
+transform = librosa.cqt(
+    y, 
+    sr=16000, 
+    hop_length=512, 
+    fmin=librosa.note_to_hz('A0'), 
+    n_bins=88, 
+    bins_per_octave=12
+)
 
 db = librosa.amplitude_to_db(np.abs(transform))
 
-spectrogramme = librosa.display.specshow(data=db, x_axis='time', y_axis='hz')
+# Normalized the matrix
+cqt_normalized = (db - db.min()) / (db.max() - db.min() + 1e-6)
+print(cqt_normalized.shape)
 
-plt.savefig('notebooks/spectrogramme.png')
+np.save("data/processed/audio_cqt/track01_cqt.npy", cqt_normalized.astype(np.float32))
