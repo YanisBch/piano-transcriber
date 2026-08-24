@@ -1,9 +1,11 @@
 # Beat tracking example
 import librosa
 import numpy as np
+import os
+from pathlib import Path
 
 
-def audio_to_cqt(filename: str, directory_output: str, sampling_rate: int = 16000, hop_length: int=512, n_bins: int=88, 
+def audio_to_cqt(filename: Path, directory_output: Path, sampling_rate: int = 16000, hop_length: int=512, n_bins: int=88, 
                  bins_per_octave: int=12):
     """Create CQT matrix from an audio file and saved it as a .npy file.
     
@@ -33,11 +35,12 @@ def audio_to_cqt(filename: str, directory_output: str, sampling_rate: int = 1600
 
 
     db = librosa.amplitude_to_db(np.abs(transform))
-
+    print(filename)
     # Normalized the matrix
     cqt_normalized = (db - db.min()) / (db.max() - db.min() + 1e-6)
     
-    output_path = directory_output + "/" + "cqt.npy"
+    output_path = directory_output / filename.stem
     np.save(output_path, cqt_normalized.astype(np.float32))
     
     return output_path
+
