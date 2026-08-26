@@ -30,15 +30,6 @@ class AudioDataset(Dataset):
             segment_index_start = segment_index_end
             i += 1
 
-        
-        # On stocke l'index de fin des segments et de debut pour que le get item puisse retrouver a quel morceaux
-        # Appartient l'index donné et il faut trouver le min entre midi et cqt pour qu'il n'y est 
-        # pas de problème de  redimenssionnemennt
-        #min_columns = min(self.cqt_matrix.shape[1], self.midi_matrix.shape[1])
-        
-        #self.cqt_matrix = self.cqt_matrix[:, :min_columns]
-        #self.midi_matrix = self.midi_matrix[:, :min_columns]
-
     def __len__(self):
         return self.index_map[-1][2] + 1
 
