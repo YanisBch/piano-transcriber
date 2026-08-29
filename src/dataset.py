@@ -12,8 +12,8 @@ class AudioDataset(Dataset):
     def __init__(self, cqt_path: Path, midi_matrix_path: Path, sampling_rate: int = 16000, hop_length: int=512, time_segment: int=10):
         
         # Obtain all files from a directory
-        self.cqt_files = sorted(cqt_path.glob("*.npy"))
-        self.midi_files = sorted(midi_matrix_path.glob("*.npy"))
+        self.cqt_files = [np.load(f) for f in sorted(cqt_path.glob("*.npy"))]
+        self.midi_files = [np.load(f) for f in sorted(midi_matrix_path.glob("*.npy"))]
         self.sampling_rate = sampling_rate
         self.hop_length = hop_length
         self.time_segment = time_segment
@@ -27,9 +27,7 @@ class AudioDataset(Dataset):
         segment_index_end = 0
         # Indexing index map to obtain continuous interval of segment for the audio
         for cqt_file, midi_file in zip(self.cqt_files, self.midi_files):
-            load_cqt = np.load(cqt_file, allow_pickle=True)
-            load_midi = np.load(midi_file, allow_pickle=True)
-            nb_columns_min = min(load_cqt.shape[1], load_midi.shape[1])
+            nb_columns_min = min(cqt_file.shape[1], midi_file.shape[1])
             
             segment_index_end += int(nb_columns_min/self.frames_per_segment)
             self.index_map.append((i, segment_index_start, segment_index_end-1))
@@ -45,13 +43,8 @@ class AudioDataset(Dataset):
         for e in self.index_map:
             # Check if idx is in the range of an audio
             if e[1] <= idx <= e[2]:
-                file_cqt = self.cqt_files[e[0]]
-                file_midi = self.midi_files[e[0]]
-                
-                load_cqt = np.load(file_cqt, allow_pickle=True)
-                load_midi = np.load(file_midi, allow_pickle=True)
-                
-                nb_columns_min = min(load_cqt.shape[1], load_midi.shape[1])
+                index = e[0]
+                nb_columns_min = min(self.cqt_files[index].shape[1], self.midi_files[index].shape[1])
                 
                 # Calculate start, end index
                 idx_redi = idx - e[1]
@@ -63,10 +56,13 @@ class AudioDataset(Dataset):
                     
                 break
                 
-        segment_cqt = Tensor(load_cqt[:,start_frame:end_frame]).unsqueeze(0)
-        segment_midi = Tensor(load_midi[20:108,start_frame:end_frame]).unsqueeze(0)
+        segment_cqt = Tensor(self.cqt_files[index][:,start_frame:end_frame]).unsqueeze(0)
+        segment_midi = Tensor(self.midi_files[index][20:108,start_frame:end_frame])
         
-        segment_midi = (segment_midi - segment_midi.min()) / (segment_midi.max() - segment_midi.min() + 1e-8)
+        # Remplace la formule Min-Max par cette binarisation stricte :
+        segment_midi = ((segment_midi > 0).float().squeeze())
         
         return segment_cqt, segment_midi
             
+test = AudioDataset(Path("data/processed/audio_cqt"), Path("data/processed/midi_matrix"))
+print(test.__getitem__(12))
