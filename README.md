@@ -1,2 +1,36 @@
-# Piano Audio To Midi
-The goal of this project is to translate a piano audio into a midi file. 
+# Piano Transcriber (Audio-to-MIDI)
+
+> Music Transcription system for piano using Deep Learning (PyTorch) and Digital Signal Processing (Constant-Q Transform).
+
+[![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.13-blue.svg)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.x-orange.svg)](https://pytorch.org/)
+[![DSP](https://img.shields.io/badge/DSP-Librosa-green.svg)](https://librosa.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+---
+
+## 📌 Overview
+
+This repository provides an audio processing and deep learning designed to transcribe audio of piano(`.wav`) into MIDI files (`.mid`).
+
+By framing transcription as a **multi-label frame classification task**, the model analyzes an audio spectrogram and predicts the activation of the 88 piano keys.
+
+---
+
+## 🏗️ System Architecture
+
+```text
+[ Raw Audio (.wav) ]
+              │
+              ▼  (Librosa CQT: fs = 16 kHz, hop_length = 512)
+[ Constant-Q Transform Spectrogram: 88 x T Matrix ]
+              │
+              ▼  (PyTorch 2D CNN with spatial preservation)
+[ Raw Logits ──► Sigmoid Activation ──► Decision Threshold (τ = 0.30) ]
+              │
+              ▼  (Binary Piano Roll Matrix: 88 x T)
+[ Vector-to-Event Parser & Duration Filtering (pretty_midi) ]
+              │
+              ▼
+[ MIDI File (.mid) ]
+```
