@@ -33,6 +33,7 @@ By framing transcription as a **multi-label frame classification task**, the mod
               │
               ▼
 [ MIDI File (.mid) ]
+'''
 
 ---
 
