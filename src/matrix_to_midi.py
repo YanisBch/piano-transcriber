@@ -28,7 +28,6 @@ def matrix_to_midi(midi: np.ndarray, file_output: Path):
         j = 0
         for j, number in enumerate(line):
             # Start of the note (0 to 1)
-            print(number)
             if number > 0 and is_active == False:
                 is_active = True
                 start_temp = j/fps
@@ -52,7 +51,6 @@ def matrix_to_midi(midi: np.ndarray, file_output: Path):
     velocity = 100
     for pitch, start, end in zip(pitch, start, end):
         inst.notes.append(pm.Note(velocity, pitch, start, end))
-    print(inst.notes)
 
     fs = 16000
     IPython.display.Audio(prettymidi.synthesize(fs=16000), rate=16000)

@@ -1,4 +1,4 @@
-from data_prep import audio_to_cqt
+from audio_to_cqt import audio_to_cqt
 from os import walk
 from pathlib import Path
 from midi_processing import midi_processing
@@ -15,5 +15,4 @@ def preprocess(directory_input_audio: Path, directory_input_midi: Path, director
     print("All CQT and midi generated !")
     
     
-    
-
+preprocess(Path("data/raw/audio"), Path("data/raw/midi"), Path("data/processed/audio_cqt"), Path("data/processed/midi_matrix"))

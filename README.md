@@ -46,8 +46,39 @@ The model was trained using **Google Colab** on a **T4 GPU** paired with ~12.7 G
 The train was done on a large-scale collection of approximately **80 hours of piano audio** which came from the MAESTRO dataset
 
 - **Total Segment Volume:** **30,376 uniform slices** of 10 seconds each ($T = 313$ frames at $31.25\text{ fps}
-- **Data Partitioning 80 percent of the dataset for training and 20 percent for evaluation:**
+- **Data Partitioning** **80 percent** of the dataset for **training** and **20 percent** for **evaluation**:
   - **Training Set:** ~24,300 segments (~67 hours of audio).
   - **Validation Set:** ~6,075 segments (~17 hours of unseen audio).
+
+---
+
+## 📁 Repository Structure
+
+```text
+piano-transcriber/
+├── data/
+│   ├── model/
+│   │   └── model_best_17
+│   ├── processed/
+│   │   ├── audio_cqt/
+│   │   └── midi_matrix/
+│   ├── raw/
+│   │   ├── audio/
+│   │   └── midi/
+│   └── reports/
+├── src/
+│   ├── audio_to_cqt.py
+│   ├── cnn.py
+│   ├── dataset.py
+│   ├── evaluate.py
+│   ├── inference.py
+│   ├── matrix_to_midi.py
+│   ├── midi_processing.py
+│   ├── preprocess.py
+│   └── train.py
+├── .gitignore
+├── README.md
+└── requirements.txt
+```
 
 ---

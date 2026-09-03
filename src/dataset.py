@@ -23,46 +23,31 @@ class AudioDataset(Dataset):
         
         
         i = 0
-        segment_index_start = 0
-        segment_index_end = 0
-        # Indexing index map to obtain continuous interval of segment for the audio
+        # Indexing index map to obtain cutting by segment and files
         for cqt_file, midi_file in zip(self.cqt_files, self.midi_files):
             nb_columns_min = min(cqt_file.shape[1], midi_file.shape[1])
             
-            segment_index_end += int(nb_columns_min/self.frames_per_segment)
-            self.index_map.append((i, segment_index_start, segment_index_end-1))
+            num_segments = nb_columns_min // self.frames_per_segment
+            for j in range(num_segments):
+                start_frame = j * self.frames_per_segment
+                end_frame = start_frame + self.frames_per_segment
+                self.index_map.append((i, start_frame, end_frame))
             
-            segment_index_start = segment_index_end
             i += 1
 
     def __len__(self):
-        return self.index_map[-1][2] + 1
+        return len(self.index_map)
 
     def __getitem__(self, idx):
         
-        for e in self.index_map:
-            # Check if idx is in the range of an audio
-            if e[1] <= idx <= e[2]:
-                index = e[0]
-                nb_columns_min = min(self.cqt_files[index].shape[1], self.midi_files[index].shape[1])
+        file_idx, start_frame, end_frame = self.index_map[idx]
                 
-                # Calculate start, end index
-                idx_redi = idx - e[1]
-                start_frame = idx_redi * self.frames_per_segment
-                if start_frame + self.frames_per_segment > nb_columns_min:
-                    end_frame = nb_columns_min
-                else:
-                    end_frame = start_frame + self.frames_per_segment
-                    
-                break
-                
-        segment_cqt = Tensor(self.cqt_files[index][:,start_frame:end_frame]).unsqueeze(0)
-        segment_midi = Tensor(self.midi_files[index][20:108,start_frame:end_frame])
+        segment_cqt = Tensor(self.cqt_files[file_idx][:,start_frame:end_frame]).unsqueeze(0)
+        segment_midi = Tensor(self.midi_files[file_idx][20:108,start_frame:end_frame])
         
-        # Remplace la formule Min-Max par cette binarisation stricte :
+        # Binary of matrices
         segment_midi = ((segment_midi > 0).float().squeeze())
         
         return segment_cqt, segment_midi
             
 test = AudioDataset(Path("data/processed/audio_cqt"), Path("data/processed/midi_matrix"))
-print(test.__getitem__(12))

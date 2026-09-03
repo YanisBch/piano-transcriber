@@ -1,8 +1,9 @@
 import torch
 import torchvision.models as models
 import numpy as np
-from train_cnn import NeuralNetwork
+from cnn import NeuralNetwork
 from pathlib import Path
+from matrix_to_midi import matrix_to_midi
 
 
 def inference(cqt_matrix_path: Path, weights: Path,threshold: float):
@@ -24,6 +25,9 @@ def inference(cqt_matrix_path: Path, weights: Path,threshold: float):
     print(f"Max: {probs.max().item():.4f}")
     print(f"Mean: {probs.mean().item():.4f}")
 
-    binary_predictions = (probs > threshold).float()
+    binary_predictions = (probs > threshold).float().squeeze(0)
 
-
+    matrix_to_midi(torch.Tensor.numpy(binary_predictions), cqt_matrix_path)
+    
+inference(Path("data/processed/audio_cqt/MIDI-Unprocessed_01_R1_2006_01-09_ORIG_MID--AUDIO_01_R1_2006_02_Track02_wav.npy"), 
+          Path("data/model/model_best_17"), 0.50)

@@ -20,6 +20,7 @@ class NeuralNetwork(nn.Module):
         )
 
     def forward(self, x):
-        logits = self.linear(x).squeeze(1)
+        logits = self.linear(x)
+        logits = logits.squeeze(1)
         return logits
-    
+
