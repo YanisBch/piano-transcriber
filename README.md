@@ -33,22 +33,21 @@ By framing transcription as a **multi-label frame classification task**, the mod
               │
               ▼
 [ MIDI File (.mid) ]
-'''
+```
 
 ---
 
 ## 🏋️ Training Setup & Infrastructure of data
 
-The model was trained  using **Google Colab** on a **T4 GPU** paired with ~12.7 GB of RAM.
+The model was trained using **Google Colab** on a **T4 GPU** paired with ~12.7 GB of RAM.
 
 ### Dataset Scale & Splitting
+
 The train was done on a large-scale collection of approximately **80 hours of piano audio** which came from the MAESTRO dataset
-* **Total Segment Volume:** **30,376 uniform slices** of 10 seconds each ($T = 313$ frames at $31.25\text{ fps}
-* **Data Partitioning 80 percent of the dataset for training and 20 percent for evaluation:**
-  * **Training Set:** ~24,300 segments (~67 hours of audio).
-  * **Validation Set:** ~6,075 segments (~17 hours of unseen audio).
+
+- **Total Segment Volume:** **30,376 uniform slices** of 10 seconds each ($T = 313$ frames at $31.25\text{ fps}
+- **Data Partitioning 80 percent of the dataset for training and 20 percent for evaluation:**
+  - **Training Set:** ~24,300 segments (~67 hours of audio).
+  - **Validation Set:** ~6,075 segments (~17 hours of unseen audio).
 
 ---
-
-
-```
