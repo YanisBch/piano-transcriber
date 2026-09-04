@@ -60,11 +60,11 @@ The model was evaluated across a test dataset of **211 piano performances** from
 
 ### Decision Threshold Optimization
 
-| Threshold ($\tau$) | Precision   | Recall      | F1-Score    | Diagnostic                                                |
-| :----------------- | :---------- | :---------- | :---------- | :-------------------------------------------------------- |
-| **0.35**           | **37.77 %** | 39.75 %     | 38.73 %     | High precision; rejects low-amplitude note                |
-| **0.30**           | 35.61 %     | 42.88 %     | **38.91 %** | **Optimal Operating Point (MaximumF1-Score)**             |
-| **0.25**           | 33.28 %     | **45.96 %** | 38.61 %     | High recall; introduces overtone false positives[cite: 1] |
+| Threshold ($\tau$) | Precision   | Recall      | F1-Score    | Diagnostic                                       |
+| :----------------- | :---------- | :---------- | :---------- | :----------------------------------------------- |
+| **0.35**           | **37.77 %** | 39.75 %     | 38.73 %     | High precision; rejects low-amplitude note       |
+| **0.30**           | 35.61 %     | 42.88 %     | **38.91 %** | **Optimal Operating Point (MaximumF1-Score)**    |
+| **0.25**           | 33.28 %     | **45.96 %** | 38.61 %     | High recall; introduces overtone false positives |
 
 ---
 
