@@ -99,3 +99,21 @@ source .venv/bin/activate
 # Install dependencies
 pip install -r requirements.txt
 ```
+
+### 2. Preprocess Data
+
+```bash
+python src/data_prep.py
+```
+
+### 3. Run Benchmark Evaluation
+
+```bash
+python src/evaluate.py
+```
+
+### 4. Transcribe Audio to MIDI
+
+```bash
+python src/infer.py
+```
