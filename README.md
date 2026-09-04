@@ -52,6 +52,22 @@ The train was done on a large-scale collection of approximately **80 hours of pi
 
 ---
 
+## 📊 Evaluation & Benchmark
+
+The model was evaluated across a test dataset of **211 piano performances** from the MAESTRO
+
+- **Evaluated Volume:** ~14 to 15 hours of continuous music (5000 independent 10-second segments).
+
+### Decision Threshold Optimization
+
+| Threshold ($\tau$) | Precision   | Recall      | F1-Score    | Diagnostic                                                |
+| :----------------- | :---------- | :---------- | :---------- | :-------------------------------------------------------- |
+| **0.35**           | **37.77 %** | 39.75 %     | 38.73 %     | High precision; rejects low-amplitude note                |
+| **0.30**           | 35.61 %     | 42.88 %     | **38.91 %** | **Optimal Operating Point (MaximumF1-Score)**             |
+| **0.25**           | 33.28 %     | **45.96 %** | 38.61 %     | High recall; introduces overtone false positives[cite: 1] |
+
+---
+
 ## 📁 Repository Structure
 
 ```text
