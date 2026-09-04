@@ -7,6 +7,14 @@ from matrix_to_midi import matrix_to_midi
 
 
 def inference(cqt_matrix_path: Path, weights: Path,threshold: float):
+    """
+        Prediction of the midi matrix by the Convolutive Neural Network.
+        
+        Args:
+            cqt_matrix_path: Path to the cqt matrix file.
+            weights: Path to the model weights.
+            threshold: Boundary use to decide if a note is active or no.
+        """
     cqt_matrix = np.load(cqt_matrix_path)
     cqt_matrix = torch.from_numpy(cqt_matrix).unsqueeze(0).unsqueeze(0)
 
