@@ -45,8 +45,8 @@ The model was trained using **Google Colab** on a **T4 GPU** paired with ~12.7 G
 
 The train was done on a large-scale collection of approximately **80 hours of piano audio** which came from the MAESTRO dataset
 
-- **Total Segment Volume:** **30,376 uniform slices** of 10 seconds each ($T = 313$ frames at $31.25\text{ fps}
-- **Data Partitioning** **80 percent** of the dataset for **training** and **20 percent** for **evaluation**:
+- **Total Segment Volume:** **30,376 uniform slices** of 10 seconds each (T = 313 frames at 31.25fps)
+- **Data Partitioning** **80 percent** of the dataset for **training** and **20 percent** for **evaluation**:g
   - **Training Set:** ~24,300 segments (~67 hours of audio).
   - **Validation Set:** ~6,075 segments (~17 hours of unseen audio).
 
@@ -82,3 +82,20 @@ piano-transcriber/
 ```
 
 ---
+
+## 🚀 Quickstart
+
+### 1. Setup Environment
+
+```bash
+# Clone the repository
+git clone [https://github.com/YanisBch/piano-transcriber](https://github.com/YanisBch/piano-transcriber)
+cd piano-transcriber
+
+# Set up Python virtual environment
+python3 -m venv .venv
+source .venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+```
