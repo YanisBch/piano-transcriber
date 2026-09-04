@@ -89,7 +89,7 @@ piano-transcriber/
 
 ```bash
 # Clone the repository
-git clone [https://github.com/YanisBch/piano-transcriber.git](https://github.com/YanisBch/piano-transcriber.git)
+git clone https://github.com/YanisBch/piano-transcriber.git
 cd piano-transcriber
 
 # Set up Python virtual environment
