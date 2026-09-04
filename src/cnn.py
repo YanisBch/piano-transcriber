@@ -3,9 +3,6 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader
 
-device = torch.accelerator.current_accelerator().type if torch.accelerator.is_available() else "cpu"
-print(f"Using {device} device")
-
 class NeuralNetwork(nn.Module):
     def __init__(self):
         super().__init__()
