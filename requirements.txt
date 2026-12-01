@@ -57,7 +57,7 @@ packaging==26.2
 pandas==3.0.5
 parso==0.8.7
 pexpect==4.9.0
-pillow==12.2.0
+pillow==13.0.0
 platformdirs==4.10.0
 pooch==1.9.0
 pretty_midi==0.2.11
@@ -90,6 +90,6 @@ torchvision==0.28.0
 traitlets==5.16.1
 triton==3.7.1
 typing_extensions==4.15.0
-urllib3==2.7.0
+urllib3==2.8.0
 wcwidth==0.8.2
-Werkzeug==3.1.8
+Werkzeug==3.1.9
